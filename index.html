@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ks Service — Jasa Service Panggilan</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #3b82f6; /* biru */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1e3a8a 0%, transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header {
+      position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(11,18,32,.7);
+      border-bottom: 1px solid rgba(255,255,255,.08); z-index: 10;
+    }
+    .topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+    .brand { font-weight: 900; letter-spacing: .4px; }
+    nav a { margin-left: 16px; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: center;
+      padding: 56px 0;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(59,130,246,.18); color: #bfdbfe; border: 1px solid rgba(59,130,246,.4); }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 10px 0 6px; }
+    .muted { color: var(--muted); }
+    .cta { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14);
+      background: transparent; color: var(--text); cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #06122a; border-color: transparent; }
+    .btn:hover { transform: translateY(-1px); }
+    .hero-img {
+      width: 100%; aspect-ratio: 1/1; border-radius: 16px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #020617;
+    }
+
+    section { padding: 28px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .item { padding: 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(2,6,23,.6); }
+    .item h3 { margin: 6px 0; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.08); margin-top: 40px; }
+    .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 16px; bottom: 16px; z-index: 999;
+      background: #25D366; color: #062a16; border-radius: 999px; padding: 12px 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.35); font-weight: 700;
+    }
+
+    /* Form */
+    form { display: grid; gap: 10px; max-width: 520px; }
+    input, textarea, select {
+      background: #020617; color: var(--text);
+      border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px;
+    }
+
+    iframe { width: 100%; height: 300px; border: 0; border-radius: 14px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid, .contact { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="wa-float" href="https://wa.me/6285864664709" target="_blank">💬 WhatsApp</a>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">🔧 Ks Service</div>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#pesan">Pesan</a>
+        <a href="#peta">Peta</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <span class="badge">Jasa Service Panggilan</span>
+        <h1>Ks Service — Solusi Peralatan Gas Anda</h1>
+        <p class="muted">
+          Melayani jasa service panggilan untuk kompor gas, water heater gas,
+          rice cooker gas, dan oven gas. Cepat, rapi, dan profesional.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://wa.me/6285864664709" target="_blank">📲 Pesan via WhatsApp</a>
+          <a class="btn" href="#pesan">Isi Form Pemesanan</a>
+        </div>
+      </div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1581578017424-96f3f7c9b11f?q=80&w=800&auto=format&fit=crop" alt="Service peralatan gas">
+    </section>
+
+    <section id="tentang">
+      <h2>Tentang Ks Service</h2>
+      <p class="muted">
+        Ks Service melayani jasa service panggilan untuk peralatan gas rumah tangga
+        di wilayah Jawa Barat. Fokus pada perbaikan cepat, aman, dan transparan biaya.
+      </p>
+    </section>
+
+    <section id="layanan">
+      <h2>Layanan Kami</h2>
+      <div class="grid">
+        <div class="item"><h3>Service Kompor Gas</h3><p class="muted">Api kecil/besar, bocor gas, pembersihan & setel ulang.</p></div>
+        <div class="item"><h3>Service Water Heater Gas</h3><p class="muted">Air tidak panas, mati mendadak, perawatan rutin.</p></div>
+        <div class="item"><h3>Service Rice Cooker Gas</h3><p class="muted">Nyala tidak stabil, perbaikan pemantik & valve.</p></div>
+        <div class="item"><h3>Service Oven Gas</h3><p class="muted">Pemanasan tidak merata, perbaikan burner.</p></div>
+        <div class="item"><h3>Jasa Panggilan</h3><p class="muted">Datang ke lokasi Anda (rumah/kos/kontrakan).</p></div>
+        <div class="item"><h3>Konsultasi</h3><p class="muted">Cek kerusakan & estimasi biaya sebelum perbaikan.</p></div>
+      </div>
+    </section>
+
+    <section id="pesan">
+      <h2>Form Pemesanan</h2>
+      <form onsubmit="sendWA(event)">
+        <input id="nama" placeholder="Nama" required />
+        <input id="alamat" placeholder="Alamat" required />
+        <select id="layanan">
+          <option>Service Kompor Gas</option>
+          <option>Service Water Heater Gas</option>
+          <option>Service Rice Cooker Gas</option>
+          <option>Service Oven Gas</option>
+        </select>
+        <textarea id="keluhan" rows="3" placeholder="Keluhan"></textarea>
+        <button class="btn primary" type="submit">Kirim via WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="peta">
+      <h2>Peta Area Layanan (Jawa Barat)</h2>
+      <iframe src="https://www.google.com/maps?q=Jawa%20Barat&output=embed"></iframe>
+    </section>
+
+    <section id="testimoni">
+      <h2>Testimoni Pelanggan</h2>
+      <div class="grid">
+        <div class="item">“Pelayanan cepat, kompor langsung normal.” — Budi</div>
+        <div class="item">“Teknisi ramah, harga jelas.” — Sari</div>
+        <div class="item">“Water heater kembali panas. Mantap!” — Andi</div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <div class="contact">
+        <div class="item">📲 WhatsApp: 0858-6466-4709</div>
+        <div class="item">📍 Area Layanan: Jawa Barat</div>
+        <div class="item">⏰ Jam Operasional: Senin–Sabtu, 07:30–17:00 WIB</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container muted">© <span id="year"></span> Ks Service. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function sendWA(e){
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const alamat = document.getElementById('alamat').value;
+      const layanan = document.getElementById('layanan').value;
+      const keluhan = document.getElementById('keluhan').value;
+      const msg = `Halo Ks Service,%0ANama: ${nama}%0AAlamat: ${alamat}%0ALayanan: ${layanan}%0AKeluhan: ${keluhan}`;
+      window.open(`https://wa.me/6285864664709?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
